@@ -12,6 +12,11 @@ const htmlGz = zlib.gzipSync(html, { level: 9 });
 const server = http.createServer((req, res) => {
   const url = req.url.split('?')[0];
   if (url === '/salud') { res.writeHead(200, { 'Content-Type': 'text/plain' }); return res.end('ok'); }
+  if (url === '/descargar') {
+    const gz = /\bgzip\b/.test(req.headers['accept-encoding'] || '');
+    res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Content-Disposition': 'attachment; filename="El-Rescate-de-Martin.html"', ...(gz ? { 'Content-Encoding': 'gzip' } : {}) });
+    return res.end(gz ? htmlGz : html);
+  }
   if (url !== '/' && url !== '/index.html') { res.writeHead(404); return res.end('No encontrado'); }
   const gz = /\bgzip\b/.test(req.headers['accept-encoding'] || '');
   res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-cache', ...(gz ? { 'Content-Encoding': 'gzip' } : {}) });

@@ -34,6 +34,7 @@ button:focus-visible{outline:calc(var(--u)*4) solid var(--gold);outline-offset:c
   text-shadow:0 calc(var(--u)*5) 0 #000,0 0 calc(var(--u)*30) rgba(200,16,46,.6);letter-spacing:calc(var(--u)*3);text-wrap:balance;margin-top:calc(var(--u)*-380)}
 #title p{position:relative;margin:0;font-size:calc(var(--u)*34);color:var(--bone);text-shadow:0 calc(var(--u)*3) 0 #000}
 #title .row{position:absolute;bottom:calc(var(--u)*60);display:flex;gap:calc(var(--u)*24);flex-wrap:wrap;justify-content:center}
+#bDown{text-decoration:none;display:inline-block}
 #title .duo{position:absolute;bottom:calc(var(--u)*24);display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*10);background:rgba(10,6,12,.9);border:calc(var(--u)*5) solid #000;border-radius:calc(var(--u)*22);padding:calc(var(--u)*16) calc(var(--u)*30);box-shadow:0 calc(var(--u)*8) 0 #000}
 #title .duo h3{margin:0;font-family:var(--f-display);font-weight:400;color:var(--gold);font-size:calc(var(--u)*52);line-height:1}
 #title .duo .lbl{margin:0;font-size:calc(var(--u)*26);color:var(--bone)}
@@ -109,6 +110,7 @@ button:focus-visible{outline:calc(var(--u)*4) solid var(--gold);outline-offset:c
     <div class="row" id="rowMode">
       <button class="btn red" id="bSolo">Modo solo</button>
       <button class="btn" id="bDuo">Modo dúo 👥</button>
+      <a class="btn small" id="bDown" href="/descargar" download="El-Rescate-de-Martin.html" hidden>⬇ Descargar para jugar sin internet</a>
     </div>
     <div class="row" id="rowSolo" hidden>
       <button class="btn red" id="bNew">Nueva partida</button>
@@ -2047,7 +2049,7 @@ window.addEventListener('resize', fit); window.addEventListener('orientationchan
 
 function resetState() { S.room = 'r1'; S.inv = []; S.f = {}; S.fv = {}; S.gid = null; S.x = 560; G.deaths = 0; G.t0 = Date.now(); sel = null; NETAP = {}; }
 function startPlaying() { G.playing = true; $('title').hidden = true; $('hud').hidden = false; }
-function showTitle(w) { $('title').classList.toggle('dp', w === 'duo'); $('rowMode').hidden = w !== 'mode'; $('rowSolo').hidden = w !== 'solo'; $('duoPanel').hidden = w !== 'duo'; if (w === 'solo') $('bCont').hidden = !load('rescateMartin1'); if (w === 'duo') { const sv = load('rescateMartinDuo'); $('bHostCont').hidden = !(sv && sv.host && sv.code); $('oldCode').textContent = sv && sv.code ? sv.code : ''; $('duoMsg').textContent = ''; pickCh(CH); } }
+function showTitle(w) { $('bDown').hidden = !(location.protocol === 'http:' || location.protocol === 'https:'); $('title').classList.toggle('dp', w === 'duo'); $('rowMode').hidden = w !== 'mode'; $('rowSolo').hidden = w !== 'solo'; $('duoPanel').hidden = w !== 'duo'; if (w === 'solo') $('bCont').hidden = !load('rescateMartin1'); if (w === 'duo') { const sv = load('rescateMartinDuo'); $('bHostCont').hidden = !(sv && sv.host && sv.code); $('oldCode').textContent = sv && sv.code ? sv.code : ''; $('duoMsg').textContent = ''; pickCh(CH); } }
 function pickCh(c) { CH = c; $('pkC').classList.toggle('on', c === 'c'); $('pkG').classList.toggle('on', c === 'g'); }
 $('bSolo').onclick = () => { au(); MODE = 'solo'; CH = 'c'; showTitle('solo'); };
 $('bDuo').onclick = () => { au(); MODE = 'duo'; showTitle('duo'); };
